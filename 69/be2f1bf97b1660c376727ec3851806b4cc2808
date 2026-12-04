@@ -1,0 +1,27 @@
+README.md
+  s_a9bbe27062055f::t_79fe49da949b3e 20
+docs/user-guide.de.md
+  s_a9bbe27062055f::t_79fe49da949b3e 31
+docs/user-guide.md
+  s_a9bbe27062055f::t_79fe49da949b3e 31
+Properties/AssemblyInfo.cs
+  s_a9bbe27062055f::t_79fe49da949b3e 35-36
+README.de.md
+  s_a9bbe27062055f::t_79fe49da949b3e 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "69be2f1bf97b1660c376727ec3851806b4cc2808",
+  "prompts": {},
+  "sessions": {
+    "s_a9bbe27062055f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0e77f47a-e683-4338-a007-f59526d3905f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
