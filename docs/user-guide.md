@@ -28,7 +28,7 @@ This guide explains how to install the AmbiBack firmware on an ESP32-based AmbiB
 
 ## Install the flasher
 
-Download the newest release from the [Releases page](https://github.com/ambiback/ambiback-flasher/releases) (currently [version 1.1.1](https://github.com/ambiback/ambiback-flasher/releases/tag/v1.1.1)). There are two files:
+Download the newest release from the [Releases page](https://github.com/ambiback/ambiback-flasher/releases) (currently [version 1.1.2](https://github.com/ambiback/ambiback-flasher/releases/tag/v1.1.2)). There are two files:
 
 | File | Use |
 |---|---|
