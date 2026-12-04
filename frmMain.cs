@@ -458,16 +458,27 @@ namespace AmbiBack_USB_Flasher
 
         // ================================================================== devices
 
+        // Small device pictures for the device dropdown, key "<type>|<size>"
+        private readonly Dictionary<string, Image> _comboThumbs = new Dictionary<string, Image>(StringComparer.OrdinalIgnoreCase);
+
         private void cbDevice_DrawItem(object sender, DrawItemEventArgs e)
         {
             e.DrawBackground();
             if (e.Index < 0) return;
             var t = (CDeviceType)cbDevice.Items[e.Index];
             int size = e.Bounds.Height - 4;
-            // ImageList.Images[key] creates a new Bitmap on every access; Draw does not
-            int imgIndex = imgDevices.Images.IndexOfKey(t.DeviceType);
-            if (imgIndex >= 0)
-                imgDevices.Draw(e.Graphics, e.Bounds.X + 2, e.Bounds.Y + 2, size, size, imgIndex);
+            // ImageList.Draw with a size crops the 96 px picture instead of scaling it, so draw a
+            // thumbnail of the item size, made once per device and size
+            if (size > 0)
+            {
+                string key = t.DeviceType + "|" + size;
+                if (!_comboThumbs.TryGetValue(key, out Image thumb))
+                {
+                    thumb = DeviceImages.Thumbnail(t.DeviceType, size);
+                    _comboThumbs[key] = thumb;
+                }
+                e.Graphics.DrawImage(thumb, e.Bounds.X + 2, e.Bounds.Y + 2, size, size);
+            }
             var textRect = new Rectangle(e.Bounds.X + size + 8, e.Bounds.Y, e.Bounds.Width - size - 8, e.Bounds.Height);
             TextRenderer.DrawText(e.Graphics, t.DisplayLabel.Replace("AmbiBack ", ""), e.Font, textRect, e.ForeColor,
                 TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis);
