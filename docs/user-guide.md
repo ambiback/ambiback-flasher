@@ -74,8 +74,11 @@ If something fails, the message tells you what to check. **Show details (Advance
 | M5Stack Camera Timer X (Norm/Wide) OV3660 | `m5camtx` | M5Stack Timer Camera X with OV3660 sensor |
 | M5Stack Atom Lite | `m5alit` | M5Stack Atom Lite |
 | M5Stack Atom Matrix | `m5almx` | M5Stack Atom Matrix |
+| M5Stack Unit CamS3 5MP | `m5cams3` | M5Stack Unit CamS3-5MP (ESP32-S3), see below |
 
 The device type also names the folders of the built images (`firmware\<device type>\<version>\`).
+
+**M5Stack Unit CamS3 5MP (ESP32-S3):** build it with arduino-cli and ESP32 core 3.3.6 or newer; the IDE 1.8.x and the 1.x/2.x cores cannot build it. The LED strip of this module uses a USB pin. After a start the firmware keeps USB on for 10 seconds, and longer while data arrives over USB; then the LED strip takes the pin and the USB port disappears. To flash it later, connect it right after plugging it in, or put the jumper from G0 to GND on the download header before plugging it in (download mode). Updates over Wi-Fi work as usual.
 
 ## Set up Wi-Fi
 

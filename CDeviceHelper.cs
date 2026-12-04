@@ -53,6 +53,9 @@ namespace AmbiBack_USB_Flasher
             CDeviceHelper.aDeviceTypes.Add(new CDeviceType("AmbiBack M5Stack Camera Timer X(Norm/Wide) OV3660", "m5camtx", "ESP32_M5ST_CAM_TIMER_X", "m5stack-timer-cam", "M5Stack-Timer-CAM", "", 1500000, true, false));
             CDeviceHelper.aDeviceTypes.Add(new CDeviceType("AmbiBack M5Stack Atom Lite", "m5alit", "ESP32_M5ST_ATOMLITE", "m5stick-c", "M5Stick_C", "", 1500000, false, false));
             CDeviceHelper.aDeviceTypes.Add(new CDeviceType("AmbiBack M5Stack Atom Matrix", "m5almx", "ESP32_M5ST_ATOMMATRIX", "m5stick-c", "M5Stick_C", "", 1500000, false, false));
+            // ESP32-S3: needs core 3.x and arduino-cli. PSRAM comes from the PSRAM=opi board option.
+            CDeviceHelper.aDeviceTypes.Add(new CDeviceType("AmbiBack M5Stack Unit CamS3 5MP", "m5cams3", "ESP32_M5ST_CAMS3_5MP", "m5stack_unit_cams3", "M5STACK_UNIT_CAMS3",
+                "PSRAM=opi,FlashMode=qio,FlashSize=16M,CPUFreq=240,USBMode=hwcdc,CDCOnBoot=cdc,", 921600, true, false, CDeviceType.ChipEsp32S3));
         }
     }
 
@@ -68,9 +71,14 @@ namespace AmbiBack_USB_Flasher
         private int iUploadSpeed;
         private bool bHasPSRam;
         private bool bUsePSRamFix;
+        private string szChip;
 
-        public CDeviceType(string szNewDisplayLabel, string szNewDeviceType, string szNewPreprocessorName, string szNewEsp32Model, string szNewEsp32Board, string szNewEsp32FqbnExtra, int iNewUploadSpeed, bool newbHasPSRam, bool newbUsePSRamFix)
+        public const string ChipEsp32 = "esp32";
+        public const string ChipEsp32S3 = "esp32s3";
+
+        public CDeviceType(string szNewDisplayLabel, string szNewDeviceType, string szNewPreprocessorName, string szNewEsp32Model, string szNewEsp32Board, string szNewEsp32FqbnExtra, int iNewUploadSpeed, bool newbHasPSRam, bool newbUsePSRamFix, string szNewChip = ChipEsp32)
         {
+            this.szChip = szNewChip;
 
             this.szDisplayLabel = szNewDisplayLabel;
             this.szDeviceType = szNewDeviceType;
@@ -149,6 +157,32 @@ namespace AmbiBack_USB_Flasher
                 return bUsePSRamFix;
             }
         }
+
+        /// <summary>esptool chip name: esp32 or esp32s3.</summary>
+        public string Chip
+        {
+            get
+            {
+                return string.IsNullOrEmpty(szChip) ? ChipEsp32 : szChip;
+            }
+        }
+
+        public bool IsEsp32S3
+        {
+            get
+            {
+                return Chip == ChipEsp32S3;
+            }
+        }
+
+        /// <summary>Flash address of the bootloader: 0x1000 on the ESP32, 0x0 on the ESP32-S3.</summary>
+        public string BootloaderOffset
+        {
+            get
+            {
+                return IsEsp32S3 ? "0x0" : "0x1000";
+            }
+        }
         
 
 
@@ -160,7 +194,7 @@ namespace AmbiBack_USB_Flasher
         public CDeviceType Clone()
         {
             // Clone all members first
-            CDeviceType clonedObject = new CDeviceType(this.szDisplayLabel, szDeviceType, szPreprocessorName, szEsp32Model, szEsp32Board, szEsp32FqbnExtra, iUploadSpeed, bHasPSRam, bUsePSRamFix);
+            CDeviceType clonedObject = new CDeviceType(this.szDisplayLabel, szDeviceType, szPreprocessorName, szEsp32Model, szEsp32Board, szEsp32FqbnExtra, iUploadSpeed, bHasPSRam, bUsePSRamFix, Chip);
 
             // return cloned object
             return clonedObject;
