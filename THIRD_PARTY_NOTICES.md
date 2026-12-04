@@ -12,4 +12,4 @@
 
 ## Graphics
 
-The application icon was created for this project and is licensed under GPL-3.0.
+The application icon was created for this project and is licensed under GPL-3.0. The device picture `Resources/devices/m5cams3.png` (M5Stack Unit CamS3 5MP) is a drawing made for this project and is licensed under GPL-3.0.
