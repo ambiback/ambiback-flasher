@@ -145,7 +145,7 @@ Der einfache Modus richtet alles Nötige selbst ein. Um Versionen selbst zu wäh
 ![Einrichtungsdialog](images/setup-de.png)
 
 - **Builder:** arduino-cli (empfohlen), die Arduino IDE 1.8.x mit arduino-builder oder beide, jeweils in der gewählten Version.
-- **ESP32-Core:** die Core-Version, standardmäßig 3.3.6.
+- **ESP32-Core:** die Core-Version, standardmäßig 3.3.7.
 - **Firmware-Bibliotheken:** die Bibliotheken, die die Firmware braucht, in festen Versionen von GitHub.
 - **Firmware-Quellcode (Branch/Tag):** `main` für den neuesten Quellcode oder ein Tag eines Firmware-Releases.
 - **Geladene Werkzeuge als Standard verwenden:** macht die neuen Versionen zur Auswahl im erweiterten Modus.

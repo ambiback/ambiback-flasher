@@ -75,7 +75,7 @@ M5Stack-Atom-Geräte haben keinen BOOT-Taster; sie wechseln normalerweise automa
 - **Virenscanner.** Manche Virenscanner blockieren oder bremsen den Compiler. Den Datenordner als Ausnahme eintragen, wenn Builds mit Zugriffsfehlern abbrechen.
 - **Der Build schlägt fehl.** Der einfache Modus meldet *Der Build ist fehlgeschlagen*. Den erweiterten Modus öffnen und die erste rote Zeile im Log lesen. Dann versuchen:
   1. **Build leeren** im erweiterten Modus, erneut bauen.
-  2. **Werkzeuge > Arduino und ESP32 einrichten...** mit den Standardversionen (ESP32-Core 3.3.6, Firmware-Quellcode `main`).
+  2. **Werkzeuge > Arduino und ESP32 einrichten...** mit den Standardversionen (ESP32-Core 3.3.7, Firmware-Quellcode `main`).
   3. Ist unter **Datei > Einstellungen...** ein eigener Firmware-Quellordner eingetragen, das Feld leeren, damit der geladene Quellcode verwendet wird.
 
 ## Das Gerät verbindet sich nicht mit dem WLAN

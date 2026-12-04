@@ -64,7 +64,7 @@ Die Einstellungen (`user.config`) liegen in `%LOCALAPPDATA%\AmbiBack_USB_Flasher
 
 Die Downloads kommen von GitHub: [arduino-cli](https://github.com/arduino/arduino-cli/releases), der [ESP32-Core](https://github.com/espressif/arduino-esp32) mit seinen Werkzeugen (Package-Index), die Bibliotheken in festen Tags ([FastLED](https://github.com/FastLED/FastLED) 3.10.3, [AsyncTCP](https://github.com/ESP32Async/AsyncTCP) v3.4.10, [ESPAsyncWebServer](https://github.com/ESP32Async/ESPAsyncWebServer) v3.9.5, [WiFiClientSecureUdp](https://github.com/alorbach/wificlientsecureudp) 1.0.0, [esp8266-oled-ssd1306](https://github.com/ThingPulse/esp8266-oled-ssd1306) 4.6.2) und die [Firmware](https://github.com/ambiback/ambiback-firmware). Die Windows-Version der Arduino IDE 1.8.x gibt es nur auf `downloads.arduino.cc`.
 
-Der einfache Modus baut immer mit arduino-cli und dem ESP32-Core aus den Einstellungen (standardmäßig 3.3.6). Vor jedem Build lädt er den Firmware-Quellcode neu, außer der Quellordner ist ein Git-Checkout oder ein eigener Ordner aus **Datei > Einstellungen**.
+Der einfache Modus baut immer mit arduino-cli und dem ESP32-Core aus den Einstellungen (standardmäßig 3.3.7). Vor jedem Build lädt er den Firmware-Quellcode neu, außer der Quellordner ist ein Git-Checkout oder ein eigener Ordner aus **Datei > Einstellungen**.
 
 Die Web-UI-Header der Firmware (`ambiwebserver_html_raw.h`, `ambiwebserver_html_raw_min.h`) sind generierte Dateien. Fehlen sie, erzeugt das Werkzeug sie aus `web\HTML` und `web\HTML_MIN`, wie `web/convert.py --no-minify` (ohne Minifizierung).
 

@@ -145,7 +145,7 @@ Easy mode sets up everything it needs automatically. To choose versions yourself
 ![Setup dialog](images/setup-en.png)
 
 - **Builder:** arduino-cli (recommended), the Arduino IDE 1.8.x with arduino-builder, or both, each in the chosen version.
-- **ESP32 core:** the core version, 3.3.6 by default.
+- **ESP32 core:** the core version, 3.3.7 by default.
 - **Firmware libraries:** the libraries the firmware needs, at fixed versions from GitHub.
 - **Firmware source (branch or tag):** `main` for the newest source, or a tag of a firmware release.
 - **Use the downloaded tools as default:** makes the new versions the selection in Advanced mode.

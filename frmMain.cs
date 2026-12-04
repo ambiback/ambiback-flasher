@@ -2046,7 +2046,7 @@ namespace AmbiBack_USB_Flasher
                     Properties.Settings.Default.szCliVersion = ver;
                 }
                 string core = Properties.Settings.Default.szCoreVersion;
-                if (string.IsNullOrWhiteSpace(core)) core = Properties.Settings.Default.szCoreVersion = "3.3.6";
+                if (string.IsNullOrWhiteSpace(core)) core = Properties.Settings.Default.szCoreVersion = "3.3.7";
                 if (!AppPaths.IsCliCoreInstalled(core))
                     await inst.InstallCoreForCliAsync(AppPaths.ArduinoCliExe, core);
                 if (string.IsNullOrWhiteSpace(Properties.Settings.Default.szExtraIncludeDir) && !ToolchainInstaller.AreLibrariesInstalled(AppPaths.DefaultSketchbook))
