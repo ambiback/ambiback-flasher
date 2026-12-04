@@ -28,7 +28,7 @@ Dieses Handbuch erklärt, wie die AmbiBack-Firmware auf ein ESP32-basiertes Ambi
 
 ## Flasher installieren
 
-Das neueste Release von der [Release-Seite](https://github.com/ambiback/ambiback-flasher/releases) laden (derzeit [Version 1.0.0](https://github.com/ambiback/ambiback-flasher/releases/tag/v1.0.0)). Es gibt zwei Dateien:
+Das neueste Release von der [Release-Seite](https://github.com/ambiback/ambiback-flasher/releases) laden (derzeit [Version 1.1.0](https://github.com/ambiback/ambiback-flasher/releases/tag/v1.1.0)). Es gibt zwei Dateien:
 
 | Datei | Verwendung |
 |---|---|
