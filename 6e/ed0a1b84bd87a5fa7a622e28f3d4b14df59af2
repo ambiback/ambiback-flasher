@@ -1,0 +1,39 @@
+docs/user-guide.de.md
+  s_a9bbe27062055f::t_78e846c04098f9 148
+App.config
+  s_a9bbe27062055f::t_18f5862c2ae745 68
+docs/troubleshooting.de.md
+  s_a9bbe27062055f::t_78e846c04098f9 78
+ToolchainInstaller.cs
+  s_a9bbe27062055f::t_18f5862c2ae745 37,52
+Properties/Settings.settings
+  s_a9bbe27062055f::t_18f5862c2ae745 57
+Properties/Settings.Designer.cs
+  s_a9bbe27062055f::t_18f5862c2ae745 232
+frmMain.cs
+  s_a9bbe27062055f::t_18f5862c2ae745 2049
+docs/troubleshooting.md
+  s_a9bbe27062055f::t_78e846c04098f9 78
+docs/user-guide.md
+  s_a9bbe27062055f::t_78e846c04098f9 148
+docs/developer.md
+  s_a9bbe27062055f::t_78e846c04098f9 67
+docs/developer.de.md
+  s_a9bbe27062055f::t_78e846c04098f9 67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6eed0a1b84bd87a5fa7a622e28f3d4b14df59af2",
+  "prompts": {},
+  "sessions": {
+    "s_a9bbe27062055f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0e77f47a-e683-4338-a007-f59526d3905f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
