@@ -1,0 +1,19 @@
+frmMain.cs
+  s_a9bbe27062055f::t_e85db6a4970c9e 461-463,470-481
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "30d0f7b01ff1dd24ab9e3ad6b2fc92a5d198fbc2",
+  "prompts": {},
+  "sessions": {
+    "s_a9bbe27062055f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0e77f47a-e683-4338-a007-f59526d3905f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Andre Lorbach <1675286+alorbach@users.noreply.github.com>"
+    }
+  }
+}
