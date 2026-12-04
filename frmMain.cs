@@ -1173,6 +1173,15 @@ namespace AmbiBack_USB_Flasher
                    (selectedType.UsePSRamFix ? "-mfix-esp32-psram-cache-issue" : "");
         }
 
+        /// <summary>Only the AmbiBack flags, for builds that keep the core's own build.extra_flags (ESP32-S3).</summary>
+        private string GetOwnFlags(CDeviceType selectedType, string szBuildId)
+        {
+            return "-DESP32_DEVICE_TYPE=" + selectedType.PreprocessorName + " " +
+                   "-DAMBIBACK_BUILD_ID=\\\"" + szBuildId + "\\\"" +
+                   (chkAmbiBackExtraDiag.Checked ? " -DESP32_EXTRA_DIAG" : "") +
+                   (chkAmbiBackVerboseDebug.Checked ? " -DESP32_VERBOSE_DEBUG" : "");
+        }
+
         /// <summary>Check that the firmware source exists (offer to download it) and that the web UI headers exist.</summary>
         private async Task<bool> EnsureSourceAsync(bool ask)
         {
@@ -1240,8 +1249,14 @@ namespace AmbiBack_USB_Flasher
             string sketchDir = CopySketchForCli(selectedType);
 
             // Only pass board options the board really has (arduino-cli stops on unknown options)
-            string wanted = (selectedType.HasPSRam ? "PSRAM=enabled," : "") + "PartitionScheme=min_spiffs,UploadSpeed=" + selectedType.UploadSpeed + "," +
-                            selectedType.Esp32FqbnExtra + "DebugLevel=none";
+            if (selectedType.IsEsp32S3 && legacyCore)
+            {
+                AppendDebugText(selectedType.DisplayLabel + " (ESP32-S3) needs ESP32 core 3.x. Select core 3.3.6 or newer.\r\n", Color.Red);
+                return false;
+            }
+            // ESP32-S3: the PSRAM type (opi) is part of Esp32FqbnExtra
+            string wanted = (selectedType.HasPSRam && !selectedType.IsEsp32S3 ? "PSRAM=enabled," : "") + "PartitionScheme=min_spiffs,UploadSpeed=" + selectedType.UploadSpeed + "," +
+                            selectedType.Esp32FqbnExtra + "DebugLevel=" + (selectedType.IsEsp32S3 && chkEsp32Debug.Checked ? "verbose" : "none");
             string fqbnBase = "esp32:esp32:" + resolvedModel;
             string options = FilterBoardOptions(cli, cfg, fqbnBase, wanted);
             string fqbn = fqbnBase + (options.Length > 0 ? ":" + options : "");
@@ -1252,10 +1267,21 @@ namespace AmbiBack_USB_Flasher
             if (File.Exists(outBin)) File.Delete(outBin);
             if (File.Exists(outPart)) File.Delete(outPart);
 
+            // ESP32-S3: keep the core's build.extra_flags (they set the USB mode, CDC on boot, PSRAM and the debug level)
+            // and add our flags through compiler.*.extra_flags, which the core leaves empty for users.
+            string flagArgs;
+            if (selectedType.IsEsp32S3)
+            {
+                string own = GetOwnFlags(selectedType, szBuildId);
+                flagArgs = " --build-property \"compiler.cpp.extra_flags=" + own + "\"" +
+                           " --build-property \"compiler.c.extra_flags=" + own + "\"";
+            }
+            else
+                flagArgs = " --build-property \"build.extra_flags=" + GetExtraFlags(selectedType, resolvedBoard, szBuildId) + "\"";
             string args = cfg + "compile --fqbn " + fqbn +
                           " --build-path \"" + szBuildDir + "\"" +
                           " --libraries \"" + Path.Combine(AppPaths.ExtraIncludeDir, "libraries") + "\"" +
-                          " --build-property \"build.extra_flags=" + GetExtraFlags(selectedType, resolvedBoard, szBuildId) + "\"" +
+                          flagArgs +
                           " --warnings none --verbose \"" + sketchDir + "\"";
 
             AppendDebugText("Build Version " + txtVersionCode.Text + " for " + selectedType.DeviceType + " with arduino-cli, core " + core + "\r\n");
@@ -1415,6 +1441,12 @@ namespace AmbiBack_USB_Flasher
             var (resolvedModel, resolvedBoard) = CDeviceHelper.ResolveBoardForBuildEnv(selectedType.Esp32Model, selectedType.Esp32Board, benv.UseLegacyToolchain);
             if (!benv.UseLegacyToolchain && (resolvedModel != selectedType.Esp32Model || resolvedBoard != selectedType.Esp32Board))
                 AppendDebugText("[Build] Board resolved for 3.x: " + selectedType.Esp32Model + " → " + resolvedModel + ", " + selectedType.Esp32Board + " → " + resolvedBoard + "\r\n", Color.DarkCyan);
+
+            if (selectedType.IsEsp32S3)
+            {
+                AppendDebugText(selectedType.DisplayLabel + " (ESP32-S3) can only be built with arduino-cli and ESP32 core 3.x.\r\n", Color.Red);
+                return false;
+            }
 
             string szBuildDir = Path.Combine(AppPaths.BuildDir, "_build", selectedType.DeviceType);
             string szCacheDir = Path.Combine(AppPaths.BuildDir, "_cache", selectedType.DeviceType);
@@ -1720,6 +1752,12 @@ namespace AmbiBack_USB_Flasher
 
             // The bootloader built with the image fits the core; older images use the global one
             string bootloader = File.Exists(Path.Combine(imageDir, BootloaderFile)) ? Path.Combine(imageDir, BootloaderFile) : null;
+            // The global bootloader files are for the classic ESP32; an ESP32-S3 image always brings its own
+            if (bootloader == null && selectedType.IsEsp32S3)
+            {
+                AppendDebugText(BootloaderFile + " not found in " + imageDir + ". Build the firmware again.\r\n", Color.Red);
+                return false;
+            }
             if (bootloader == null && File.Exists(Path.Combine(AppPaths.FirmwareDir, "bootloader_qio_80m.bin")))
                 bootloader = Path.Combine(AppPaths.FirmwareDir, "bootloader_qio_80m.bin");
             if (bootloader == null) bootloader = FindCoreFile(Path.Combine("tools", "sdk", "bin", "bootloader_qio_80m.bin"));
@@ -1737,10 +1775,12 @@ namespace AmbiBack_USB_Flasher
             if (File.Exists(szBuildInfoFile))
                 AppendDebugText("Build info:\r\n" + File.ReadAllText(szBuildInfoFile) + "\r\n", Color.DarkCyan);
 
-            string args = "--chip esp32 --port " + cbComPort.Text + " --baud " + selectedType.UploadSpeed +
-                          " --before default_reset --after hard_reset write_flash -z --flash_mode dio --flash_freq 80m --flash_size detect " +
+            // ESP32-S3: the bootloader header already has the right flash settings ("keep", like the Arduino upload)
+            string flashParams = selectedType.IsEsp32S3 ? "--flash_mode keep --flash_freq keep --flash_size keep " : "--flash_mode dio --flash_freq 80m --flash_size detect ";
+            string args = "--chip " + selectedType.Chip + " --port " + cbComPort.Text + " --baud " + selectedType.UploadSpeed +
+                          " --before default_reset --after hard_reset write_flash -z " + flashParams +
                           "0xe000 \"" + bootApp0 + "\" " +
-                          "0x1000 \"" + bootloader + "\" " +
+                          selectedType.BootloaderOffset + " \"" + bootloader + "\" " +
                           "0x10000 \"" + image + "\" " +
                           "0x8000 \"" + partitions + "\"";
 
@@ -1997,6 +2037,14 @@ namespace AmbiBack_USB_Flasher
 
                 // Let the device start, then send Wi-Fi settings and ask for its info
                 cbComPort.Text = port;
+                var easyType = SelectedDevice;
+                if (easyType != null && easyType.IsEsp32S3)
+                {
+                    // USB of the ESP32-S3 drops off for a moment after the reset. The firmware keeps USB on
+                    // for 10 s after a start (longer while data arrives), so do not wait too long here.
+                    for (int i = 0; i < 10 && !SerialPort.GetPortNames().Contains(port, StringComparer.OrdinalIgnoreCase); i++)
+                        await Task.Delay(300);
+                }
                 OpenSerial(115200);
                 if (IsSerialOpen)
                 {
