@@ -34,7 +34,7 @@ namespace AmbiBack_USB_Flasher
         public const string Esp32IndexUrl = "https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json";
         public const string FirmwareRepo = "ambiback/ambiback-firmware";
 
-        /// <summary>Library versions known to build the firmware with core 2.0.0, 2.0.8 and 3.3.6.</summary>
+        /// <summary>Library versions known to build the firmware with core 2.0.0, 2.0.8, 3.3.6 and 3.3.7.</summary>
         public static readonly PinnedLibrary[] Libraries =
         {
             new PinnedLibrary("FastLED", "FastLED/FastLED", "3.10.3"),
@@ -49,7 +49,7 @@ namespace AmbiBack_USB_Flasher
 
         public static readonly string[] FallbackCliVersions = { "1.6.0" };
         public static readonly string[] FallbackIdeVersions = { "1.8.19" };
-        public static readonly string[] FallbackCoreVersions = { "3.3.6", "2.0.17", "2.0.14", "2.0.8", "2.0.0", "1.0.6", "1.0.4" };
+        public static readonly string[] FallbackCoreVersions = { "3.3.7", "3.3.6", "2.0.17", "2.0.14", "2.0.8", "2.0.0", "1.0.6", "1.0.4" };
 
         private readonly Action<string> _log;
         private readonly Action<int, string> _progress;   // percent (-1 = unknown), status text

@@ -75,7 +75,7 @@ M5Stack Atom devices have no BOOT button; they normally switch automatically. If
 - **Antivirus.** Some virus scanners block or slow down the compiler. Add the data folder as an exception if builds fail with access errors.
 - **The build fails.** Easy mode says *The build failed*. Open Advanced mode and read the first red line of the log. Then try:
   1. **Clean** in Advanced mode, build again.
-  2. **Tools > Set Up Arduino and ESP32...** with the default versions (ESP32 core 3.3.6, firmware source `main`).
+  2. **Tools > Set Up Arduino and ESP32...** with the default versions (ESP32 core 3.3.7, firmware source `main`).
   3. If a custom firmware source folder is set in **File > Settings...**, clear the field to use the downloaded source.
 
 ## The device does not join the Wi-Fi

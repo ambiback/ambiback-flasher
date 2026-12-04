@@ -229,7 +229,7 @@ namespace AmbiBack_USB_Flasher.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("3.3.6")]
+        [global::System.Configuration.DefaultSettingValueAttribute("3.3.7")]
         public string szCoreVersion {
             get {
                 return ((string)(this["szCoreVersion"]));
